@@ -45,7 +45,7 @@ class NozzleSolution:
                 raise ValueError("Mach numbers cannot be negative.")
             elif name=="velocity_m_s" and np.any(values<0.0):
                 raise ValueError("Velocity cannot be negative for this model.")
-            elif name not in ("mach","velocity_m_s") and np.any(values<=0.0):
+            elif name not in ("x_m","mach","velocity_m_s") and np.any(values<=0.0):
                 raise ValueError(f"{name} must contain positive values.")
             sizes.add(values.size)
             values.setflags(write=False)
