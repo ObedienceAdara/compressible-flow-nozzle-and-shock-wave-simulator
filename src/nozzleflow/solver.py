@@ -95,6 +95,71 @@ def _piecewise_choked_mach(
     return result
 
 
+
+def _shock_solution(
+    geometry: NozzleGeometry,
+    reservoir: ReservoirState,
+    back_pressure_pa: float,
+    gas: GasModel,
+    regime: FlowRegime,
+    thresholds: RegimeThresholds,
+    shock_x_m: float,
+) -> NozzleSolution:
+    """Build separate upstream/downstream states around a normal-shock jump."""
+    x_base=geometry.x_m
+    area_base=geometry.area_m2
+    xs=float(shock_x_m)
+    area_s=geometry.area_at(xs)
+    area_ratio=area_s/geometry.throat_area_m2
+    m1=mach_from_area_ratio(area_ratio,"supersonic",gas.gamma)
+    jump=normal_shock(m1,gas.gamma)
+    m2=jump["downstream_mach"]
+    p0_up=reservoir.total_pressure_pa
+    p0_down=p0_up*jump["stagnation_pressure_ratio"]
+    a_star_down=area_s/area_mach_relation(m2,gas.gamma)
+
+    before=np.flatnonzero(x_base < xs)
+    after=np.flatnonzero(x_base > xs)
+    x_before=x_base[before]
+    area_before=area_base[before]
+    mach_before=np.empty_like(x_before)
+    for i,(xi,ai) in enumerate(zip(x_before,area_before,strict=True)):
+        branch="subsonic" if xi < geometry.throat_x_m else "supersonic"
+        mach_before[i]=mach_from_area_ratio(float(ai/geometry.throat_area_m2),branch,gas.gamma)
+
+    x_after=x_base[after]
+    area_after=area_base[after]
+    mach_after=np.array([
+        mach_from_area_ratio(float(ai/a_star_down),"subsonic",gas.gamma)
+        for ai in area_after
+    ],dtype=float)
+
+    x=np.concatenate([x_before,[xs,xs],x_after])
+    area=np.concatenate([area_before,[area_s,area_s],area_after])
+    mach=np.concatenate([mach_before,[m1,m2],mach_after])
+    p0_profile=np.concatenate([
+        np.full(x_before.shape,p0_up),
+        np.array([p0_up,p0_down]),
+        np.full(x_after.shape,p0_down),
+    ])
+    mdot=choked_mass_flow_rate(
+        geometry.throat_area_m2,p0_up,reservoir.total_temperature_k,
+        gas.gamma,gas.gas_constant,
+    )
+    p1=static_properties(p0_up,reservoir.total_temperature_k,m1,gas.gamma,gas.gas_constant)
+    p2=static_properties(p0_down,reservoir.total_temperature_k,m2,gas.gamma,gas.gas_constant)
+    jump_pressure_error=(p2["pressure_pa"]/(p1["pressure_pa"]*jump["pressure_ratio"]))-1.0
+    return _assemble_solution(
+        x_m=x,area_m2=area,mach=mach,total_pressure_pa=p0_profile,
+        reservoir=reservoir,back_pressure_pa=back_pressure_pa,gas=gas,regime=regime,
+        thresholds=thresholds,mass_flow_kg_s=mdot,shock_position_m=xs,
+        notes=(
+            "Normal shock is represented by duplicate axial coordinates (upstream then downstream state).",
+            f"Shock pressure-jump relative consistency error: {jump_pressure_error:.3e}.",
+        ),
+    )
+
+
 def solve_nozzle(
     geometry: NozzleGeometry,
     reservoir: ReservoirState,
