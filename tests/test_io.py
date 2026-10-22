@@ -19,9 +19,9 @@ def test_profile_csv_has_si_headers_and_preserves_duplicate_shock_rows(tmp_path)
         "density_kg_m3","velocity_m_s","stagnation_pressure_pa"
     ]
     duplicate=np.flatnonzero(np.diff(sol.x_m)==0.0)[0]
-    assert float(rows[duplicate+1]["x_m"])==float(rows[duplicate+2]["x_m"])
-    assert float(rows[duplicate+1]["mach"])>1.0
-    assert float(rows[duplicate+2]["mach"])<1.0
+    assert float(rows[duplicate]["x_m"])==float(rows[duplicate+1]["x_m"])
+    assert float(rows[duplicate]["mach"])>1.0
+    assert float(rows[duplicate+1]["mach"])<1.0
 
 
 def test_summary_json_is_valid_and_contains_audit(tmp_path):
