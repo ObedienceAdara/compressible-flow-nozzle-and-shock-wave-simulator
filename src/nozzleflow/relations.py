@@ -215,3 +215,22 @@ def normal_shock(
         "temperature_ratio": temperature_ratio,
         "stagnation_pressure_ratio": total_pressure_ratio,
     }
+
+
+
+def mach_from_pressure_ratio(
+    static_to_stagnation_pressure_ratio: float,
+    gamma: float = GAMMA_AIR,
+) -> float:
+    """Invert isentropic p/p0 and return the non-negative Mach number.
+
+    The ratio must lie in (0, 1]. A ratio of exactly one is the stagnation
+    limit M = 0, which is useful for defining the zero-through-flow boundary.
+    """
+    ratio = float(static_to_stagnation_pressure_ratio)
+    gamma = _validate_gamma(gamma)
+    if not math.isfinite(ratio) or ratio <= 0.0 or ratio > 1.0:
+        raise ValueError("static_to_stagnation_pressure_ratio must lie in (0, 1].")
+    temperature_ratio = ratio ** ((gamma - 1.0) / gamma)
+    mach_squared = (2.0 / (gamma - 1.0)) * (1.0 / temperature_ratio - 1.0)
+    return math.sqrt(max(0.0, mach_squared))
