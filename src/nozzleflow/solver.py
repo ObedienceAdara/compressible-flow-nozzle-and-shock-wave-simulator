@@ -170,9 +170,8 @@ def solve_nozzle(
 ) -> NozzleSolution:
     """Solve steady ideal quasi-1D flow for geometry and specified back pressure.
 
-    Supports no-flow, unchoked-subsonic, choked-transition and shock-free
-    supersonic-in-nozzle cases. The internal-shock regime is implemented in
-    the following solver increment.
+    Handles no-flow, unchoked-subsonic, choked-transition, internal-shock,
+    shock-at-exit and shock-free supersonic-in-nozzle cases.
     """
     pb = float(back_pressure_pa)
     if not math.isfinite(pb) or pb <= 0.0:
