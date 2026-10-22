@@ -27,7 +27,7 @@ def test_nasa_p89_case_is_unchoked_and_matches_exit_pressure(nasa_case):
 def test_nasa_p16_case_is_supersonic_inside_and_pressure_mismatch_is_allowed(nasa_case):
     geometry,reservoir=nasa_case
     result=solve_nozzle(geometry,reservoir,0.16*reservoir.total_pressure_pa)
-    assert result.regime is FlowRegime.SUPERSONIC_MATCHED
+    assert result.regime is FlowRegime.SUPERSONIC_UNDEREXPANDED
     assert result.mach[geometry.throat_index] == pytest.approx(1.0)
     assert result.mach[-1] > 1.0
     assert result.exit_pressure_pa/reservoir.total_pressure_pa == pytest.approx(

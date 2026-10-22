@@ -12,7 +12,7 @@ def case():
 @pytest.mark.parametrize(("ratio","expected"),[
     (0.89,FlowRegime.UNCHOKED_SUBSONIC),
     (0.75,FlowRegime.INTERNAL_NORMAL_SHOCK),
-    (0.16,FlowRegime.SUPERSONIC_MATCHED),
+    (0.16,FlowRegime.SUPERSONIC_UNDEREXPANDED),
 ])
 def test_audit_passes_for_nasa_reference_conditions(case,ratio,expected):
     geometry,reservoir=case
