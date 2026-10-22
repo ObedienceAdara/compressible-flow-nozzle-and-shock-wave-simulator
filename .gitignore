@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Environments and local tooling
+.venv/
+venv/
+.env
+.idea/
+.vscode/
+
+# Generated outputs (commit only reviewed figures/data intentionally)
+outputs/*
+!outputs/.gitkeep
