@@ -67,3 +67,13 @@ def locate_normal_shock(
         residual, geometry.throat_x_m, float(geometry.x_m[-1]),
         xtol=tol, rtol=4.0*2.220446049250313e-16, maxiter=200,
     ))
+
+def shock_position_limits(geometry: NozzleGeometry, gas: GasModel = GasModel()) -> dict[str, float]:
+    """Return throat/exit shock coordinates and their limiting pressure ratios."""
+    limits=compute_regime_thresholds(geometry,gas)
+    return {
+        "throat_x_m":geometry.throat_x_m,
+        "exit_x_m":float(geometry.x_m[-1]),
+        "choking_back_pressure_ratio":limits.choking_back_pressure_ratio,
+        "shock_at_exit_back_pressure_ratio":limits.shock_at_exit_back_pressure_ratio,
+    }
