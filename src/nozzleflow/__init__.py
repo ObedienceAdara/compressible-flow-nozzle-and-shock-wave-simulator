@@ -1,11 +1,8 @@
-"""Compressible-flow analysis utilities for converging-diverging nozzles.
+"""Compressible-flow analysis utilities for converging-diverging nozzles."""
 
-The package currently provides analytical perfect-gas relations and reference
-geometry. Back-pressure regime classification and CFD solvers are separate,
-future milestones.
-"""
-
+from .geometry import nasa_cdv_area
 from .relations import (
+    area_mach_relation,
     choked_mass_flow_rate,
     isentropic_ratios,
     mach_from_area_ratio,
@@ -15,10 +12,12 @@ from .relations import (
 )
 
 __all__ = [
+    "area_mach_relation",
     "choked_mass_flow_rate",
     "isentropic_ratios",
     "mach_from_area_ratio",
     "mass_flow_rate",
+    "nasa_cdv_area",
     "normal_shock",
     "static_properties",
 ]

@@ -1,0 +1,54 @@
+{
+  "case_id": "NASA-CDV-STEADY-INVISCID-01",
+  "name": "Converging-Diverging Verification (CDV) Nozzle",
+  "source_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/cdv.html",
+  "model_description": "Steady, inviscid, non-heat-conducting air flow through an axisymmetric converging-diverging nozzle; NASA provides one-dimensional analytical centerline comparison distributions.",
+  "units": {
+    "axial_coordinate": "in",
+    "area": "in^2",
+    "total_pressure": "psi",
+    "total_temperature": "deg_R",
+    "exit_static_pressure": "psi"
+  },
+  "geometry": {
+    "x_start": 0.0,
+    "throat_x": 5.0,
+    "x_end": 10.0,
+    "inlet_area": 2.5,
+    "throat_area": 1.0,
+    "exit_area": 1.5,
+    "area_law": "if x < 5: A = 1.75 - 0.75*cos((0.2*x - 1)*pi); otherwise A = 1.25 - 0.25*cos((0.2*x - 1)*pi)"
+  },
+  "reservoir_conditions": {
+    "total_pressure": 1.0,
+    "total_temperature": 100.0
+  },
+  "exit_pressure_cases": [
+    {
+      "exit_static_pressure": 0.89,
+      "exit_to_total_pressure_ratio": 0.89,
+      "documented_flow_regime": "subsonic isentropic flow",
+      "pressure_reference_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/axial.Pex.p89.gen",
+      "mach_reference_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/axial.Mex.p89.gen"
+    },
+    {
+      "exit_static_pressure": 0.75,
+      "exit_to_total_pressure_ratio": 0.75,
+      "documented_flow_regime": "supersonic flow with a normal shock in the diverging section",
+      "pressure_reference_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/axial.Pex.p75.gen",
+      "mach_reference_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/axial.Mex.p75.gen"
+    },
+    {
+      "exit_static_pressure": 0.16,
+      "exit_to_total_pressure_ratio": 0.16,
+      "documented_flow_regime": "supersonic isentropic flow",
+      "pressure_reference_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/axial.Pex.p16.gen",
+      "mach_reference_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/axial.Mex.p16.gen"
+    }
+  ],
+  "data_notes": [
+    "The source data are analytical comparison distributions, not experimental measurements.",
+    "NASA's dimensional reference values use English engineering units; convert consistently before comparing with SI code output.",
+    "The internal-shock case has two closely spaced axial entries around the discontinuity. Preserve the order; do not smooth across the shock when computing errors."
+  ]
+}
