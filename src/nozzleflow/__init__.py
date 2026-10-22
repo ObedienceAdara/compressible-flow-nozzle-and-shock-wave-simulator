@@ -1,25 +1,20 @@
-"""Compressible-flow analysis utilities for converging-diverging nozzles."""
-
-from .geometry import nasa_cdv_area
+"""Compressible-flow utilities for converging-diverging nozzles."""
+from .geometry import NozzleGeometry, nasa_cdv_area, nasa_cdv_geometry
+from .models import GasModel, ReservoirState
+from .regimes import FlowRegime, RegimeThresholds, classify_regime, compute_regime_thresholds
 from .relations import (
-    area_mach_relation,
-    choked_mass_flow_rate,
-    isentropic_ratios,
-    mach_from_area_ratio,
-    mass_flow_rate,
-    normal_shock,
-    static_properties,
+    area_mach_relation, choked_mass_flow_rate, isentropic_ratios,
+    mach_from_area_ratio, mach_from_pressure_ratio, mass_flow_rate,
+    normal_shock, static_properties,
 )
+from .solution import NozzleSolution
 
 __all__ = [
-    "area_mach_relation",
-    "choked_mass_flow_rate",
-    "isentropic_ratios",
-    "mach_from_area_ratio",
-    "mass_flow_rate",
-    "nasa_cdv_area",
-    "normal_shock",
+    "FlowRegime", "GasModel", "NozzleGeometry", "NozzleSolution",
+    "RegimeThresholds", "ReservoirState", "area_mach_relation",
+    "choked_mass_flow_rate", "classify_regime", "compute_regime_thresholds",
+    "isentropic_ratios", "mach_from_area_ratio", "mach_from_pressure_ratio",
+    "mass_flow_rate", "nasa_cdv_area", "nasa_cdv_geometry", "normal_shock",
     "static_properties",
 ]
-
-__version__ = "0.1.0"
+__version__ = "0.2.0"
