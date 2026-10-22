@@ -21,3 +21,10 @@ def test_nasa_cdv_area_supports_arrays_and_preserves_shape():
 def test_nasa_cdv_area_rejects_coordinates_outside_documented_domain(x):
     with pytest.raises(ValueError):
         nasa_cdv_area(x)
+
+
+def test_nasa_geometry_area_callable_matches_sampled_values():
+    from nozzleflow.geometry import nasa_cdv_geometry
+    geometry = nasa_cdv_geometry(101)
+    for x, area in zip(geometry.x_m, geometry.area_m2, strict=True):
+        assert geometry.area_at(float(x)) == pytest.approx(float(area), rel=1e-12)
