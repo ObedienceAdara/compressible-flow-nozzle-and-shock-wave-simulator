@@ -5,6 +5,6 @@ type: software
 authors:
   - family-names: Adara
     given-names: Obedience
-version: 0.1.0
+version: 0.3.0
 date-released: 2026-10-22
 repository-code: "https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator"
