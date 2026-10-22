@@ -24,6 +24,14 @@ def _positive_finite(value: float, name: str) -> float:
     return value
 
 
+def _nonnegative_finite(value: float, name: str) -> float:
+    """Return a finite scalar greater than or equal to zero."""
+    value = float(value)
+    if not math.isfinite(value) or value < 0.0:
+        raise ValueError(f"{name} must be non-negative and finite.")
+    return value
+
+
 def _validate_gamma(gamma: float) -> float:
     gamma = float(gamma)
     if not math.isfinite(gamma) or gamma <= 1.0:
@@ -34,16 +42,8 @@ def _validate_gamma(gamma: float) -> float:
 def area_mach_relation(mach: float, gamma: float = GAMMA_AIR) -> float:
     """Return A/A* for a Mach number in quasi-1D isentropic perfect-gas flow.
 
-    Parameters
-    ----------
-    mach:
-        Local Mach number. Must be greater than zero.
-    gamma:
-        Specific heat ratio, greater than one.
-
-    Notes
-    -----
-    The relation has separate subsonic and supersonic branches for A/A* > 1.
+    The Mach number must be greater than zero. The function is singular at
+    M = 0 because A/A* tends to infinity.
     """
     mach = _positive_finite(mach, "mach")
     gamma = _validate_gamma(gamma)
@@ -88,9 +88,10 @@ def isentropic_ratios(mach: float, gamma: float = GAMMA_AIR) -> dict[str, float]
     """Return static-to-stagnation T, p, and density ratios at the specified Mach.
 
     Keys are temperature_ratio, pressure_ratio and density_ratio.
+    Mach zero is permitted and returns unity ratios for the stagnation state.
     The model assumes a calorically perfect gas and an isentropic local state.
     """
-    mach = _positive_finite(mach, "mach")
+    mach = _nonnegative_finite(mach, "mach")
     gamma = _validate_gamma(gamma)
     temperature_ratio = 1.0 / (1.0 + 0.5 * (gamma - 1.0) * mach**2)
     pressure_ratio = temperature_ratio ** (gamma / (gamma - 1.0))
@@ -112,12 +113,12 @@ def static_properties(
     """Calculate a perfect-gas static state from stagnation state and Mach.
 
     Inputs: stagnation pressure in Pa, stagnation temperature in K. Returned
-    dimensional properties use Pa, K, kg/m³, and m/s.
+    dimensional properties use Pa, K, kg/m³, and m/s. Mach zero is permitted.
     """
     p0 = _positive_finite(stagnation_pressure, "stagnation_pressure")
     t0 = _positive_finite(stagnation_temperature, "stagnation_temperature")
     gas_constant = _positive_finite(gas_constant, "gas_constant")
-    mach = _positive_finite(mach, "mach")
+    mach = _nonnegative_finite(mach, "mach")
     gamma = _validate_gamma(gamma)
     ratios = isentropic_ratios(mach, gamma)
 

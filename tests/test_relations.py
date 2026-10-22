@@ -43,11 +43,16 @@ def test_area_mach_solver_rejects_unknown_branch():
         mach_from_area_ratio(1.5, branch="transonic")
 
 
-def test_isentropic_ratios_at_zero_mach_limit_is_not_required_but_sonic_is_known():
-    ratios = isentropic_ratios(1.0)
-    assert ratios["temperature_ratio"] == pytest.approx(2.0 / 2.4)
-    assert ratios["pressure_ratio"] == pytest.approx((2.0 / 2.4) ** 3.5)
-    assert ratios["density_ratio"] == pytest.approx((2.0 / 2.4) ** 2.5)
+def test_isentropic_ratios_at_stagnation_and_sonic_conditions():
+    stagnation = isentropic_ratios(0.0)
+    assert stagnation["temperature_ratio"] == pytest.approx(1.0)
+    assert stagnation["pressure_ratio"] == pytest.approx(1.0)
+    assert stagnation["density_ratio"] == pytest.approx(1.0)
+
+    sonic = isentropic_ratios(1.0)
+    assert sonic["temperature_ratio"] == pytest.approx(2.0 / 2.4)
+    assert sonic["pressure_ratio"] == pytest.approx((2.0 / 2.4) ** 3.5)
+    assert sonic["density_ratio"] == pytest.approx((2.0 / 2.4) ** 2.5)
 
 
 def test_static_state_uses_ideal_gas_equation_of_state():
@@ -60,6 +65,13 @@ def test_static_state_uses_ideal_gas_equation_of_state():
     assert state["velocity_m_s"] == pytest.approx(
         0.5 * state["speed_of_sound_m_s"]
     )
+
+
+def test_zero_mach_static_state_matches_stagnation_state():
+    state = static_properties(200_000.0, 300.0, 0.0)
+    assert state["pressure_pa"] == pytest.approx(200_000.0)
+    assert state["temperature_k"] == pytest.approx(300.0)
+    assert state["velocity_m_s"] == 0.0
 
 
 def test_choked_mass_flow_matches_mass_flow_at_mach_one():

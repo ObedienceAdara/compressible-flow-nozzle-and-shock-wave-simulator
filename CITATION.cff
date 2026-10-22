@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using this metadata and the version you used."
+title: "Compressible-Flow Nozzle and Shock-Wave Simulator"
+type: software
+authors:
+  - family-names: Adara
+    given-names: Obedience
+version: 0.1.0
+date-released: 2026-10-22
+repository-code: "https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator"
