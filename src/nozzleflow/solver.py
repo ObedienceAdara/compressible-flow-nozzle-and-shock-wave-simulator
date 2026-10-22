@@ -19,6 +19,7 @@ from .relations import (
     static_properties,
 )
 from .solution import NozzleSolution
+from .shock import locate_normal_shock
 
 
 def _flow_states(
@@ -246,4 +247,13 @@ def solve_nozzle(
             notes=(f"Shock-free supersonic interior; exit static pressure minus back pressure = {mismatch:.6g} Pa.",),
         )
 
-    raise NotImplementedError("Normal-shock back-pressure solution is the next implementation stage.")
+    if regime == FlowRegime.INTERNAL_NORMAL_SHOCK:
+        shock_x = locate_normal_shock(pb / p0, geometry, gas)
+        return _shock_solution(
+            geometry, reservoir, pb, gas, regime, thresholds, shock_x
+        )
+    if regime == FlowRegime.NORMAL_SHOCK_AT_EXIT:
+        return _shock_solution(
+            geometry, reservoir, pb, gas, regime, thresholds, float(x[-1])
+        )
+    raise RuntimeError(f"Unsupported flow regime: {regime.value}")
