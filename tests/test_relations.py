@@ -101,3 +101,19 @@ def test_normal_shock_requires_supersonic_upstream_mach(mach):
 def test_invalid_gamma_is_rejected():
     with pytest.raises(ValueError):
         isentropic_ratios(2.0, gamma=1.0)
+
+
+def test_static_state_at_zero_mach_returns_stagnation_state():
+    state = static_properties(150_000.0, 290.0, 0.0)
+    assert state["pressure_pa"] == pytest.approx(150_000.0)
+    assert state["temperature_k"] == pytest.approx(290.0)
+    assert state["velocity_m_s"] == 0.0
+    assert state["pressure_ratio"] == pytest.approx(1.0)
+
+
+def test_pressure_ratio_inversion_recovers_mach():
+    from nozzleflow.relations import mach_from_pressure_ratio
+
+    for mach in (0.0, 0.2, 0.8, 1.0, 2.0, 3.0):
+        ratio = isentropic_ratios(mach)["pressure_ratio"]
+        assert mach_from_pressure_ratio(ratio) == pytest.approx(mach, abs=1e-9)
