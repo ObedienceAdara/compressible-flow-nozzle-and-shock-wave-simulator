@@ -93,3 +93,93 @@ def _piecewise_choked_mach(
             branch = downstream_branch
         result[i] = mach_from_area_ratio(ratio, branch, gas.gamma)
     return result
+
+
+def solve_nozzle(
+    geometry: NozzleGeometry,
+    reservoir: ReservoirState,
+    back_pressure_pa: float,
+    gas: GasModel = GasModel(),
+    boundary_tolerance: float = 1e-8,
+) -> NozzleSolution:
+    """Solve steady ideal quasi-1D flow for geometry and specified back pressure.
+
+    Supports no-flow, unchoked-subsonic, choked-transition and shock-free
+    supersonic-in-nozzle cases. Internal normal-shock calculation is added in
+    the subsequent solver stage; it raises NotImplementedError for those
+    regimes in this intermediate implementation.
+    """
+    pb = float(back_pressure_pa)
+    if not math.isfinite(pb) or pb <= 0.0:
+        raise ValueError("back_pressure_pa must be positive and finite.")
+    if geometry.area_m2[-1] <= geometry.throat_area_m2:
+        raise ValueError("Exit area must exceed throat area for a CD nozzle.")
+    thresholds = compute_regime_thresholds(geometry, gas)
+    regime = classify_regime(pb, reservoir, thresholds, boundary_tolerance)
+    x = geometry.x_m
+    area = geometry.area_m2
+    p0 = reservoir.total_pressure_pa
+    t0 = reservoir.total_temperature_k
+    p0_profile = np.full_like(x, p0)
+
+    if regime == FlowRegime.NO_FLOW:
+        mach = np.zeros_like(x)
+        return _assemble_solution(
+            x_m=x, area_m2=area, mach=mach, total_pressure_pa=p0_profile,
+            reservoir=reservoir, back_pressure_pa=pb, gas=gas, regime=regime,
+            thresholds=thresholds, mass_flow_kg_s=0.0,
+            notes=("Zero-through-flow limit: back pressure equals reservoir total pressure.",),
+        )
+
+    if regime == FlowRegime.UNCHOKED_SUBSONIC:
+        exit_pressure_ratio = pb / p0
+        exit_mach = mach_from_pressure_ratio(exit_pressure_ratio, gas.gamma)
+        if exit_mach <= 0.0:
+            raise RuntimeError("Positive discharge requires a positive exit Mach number.")
+        effective_critical_area = geometry.exit_area_m2 / area_mach_relation(exit_mach, gas.gamma)
+        mach = np.array([
+            mach_from_area_ratio(float(a / effective_critical_area), "subsonic", gas.gamma)
+            for a in area
+        ])
+        mdot = mass_flow_rate(
+            geometry.exit_area_m2, p0, t0, exit_mach, gas.gamma, gas.gas_constant
+        )
+        return _assemble_solution(
+            x_m=x, area_m2=area, mach=mach, total_pressure_pa=p0_profile,
+            reservoir=reservoir, back_pressure_pa=pb, gas=gas, regime=regime,
+            thresholds=thresholds, mass_flow_kg_s=mdot,
+            notes=("Unchoked isentropic flow; effective critical area is below the geometric throat area.",),
+        )
+
+    if regime == FlowRegime.CHOKED_TRANSITION:
+        mach = _piecewise_choked_mach(geometry, gas, downstream_branch="subsonic")
+        mdot = choked_mass_flow_rate(
+            geometry.throat_area_m2, p0, t0, gas.gamma, gas.gas_constant
+        )
+        return _assemble_solution(
+            x_m=x, area_m2=area, mach=mach, total_pressure_pa=p0_profile,
+            reservoir=reservoir, back_pressure_pa=pb, gas=gas, regime=regime,
+            thresholds=thresholds, mass_flow_kg_s=mdot,
+            notes=("Limiting onset of choking: M=1 at the throat, with subsonic downstream branch.",),
+        )
+
+    if regime in (
+        FlowRegime.SUPERSONIC_OVEREXPANDED,
+        FlowRegime.SUPERSONIC_MATCHED,
+        FlowRegime.SUPERSONIC_UNDEREXPANDED,
+    ):
+        mach = _piecewise_choked_mach(geometry, gas, downstream_branch="supersonic")
+        mdot = choked_mass_flow_rate(
+            geometry.throat_area_m2, p0, t0, gas.gamma, gas.gas_constant
+        )
+        mismatch = float(static_properties(
+            p0, t0, float(mach[-1]), gas.gamma, gas.gas_constant
+        )["pressure_pa"]) - pb
+        return _assemble_solution(
+            x_m=x, area_m2=area, mach=mach, total_pressure_pa=p0_profile,
+            reservoir=reservoir, back_pressure_pa=pb, gas=gas, regime=regime,
+            thresholds=thresholds, mass_flow_kg_s=mdot,
+            notes=(f"Shock-free supersonic interior; exit static pressure minus back pressure = {mismatch:.6g} Pa.",),
+        )
+
+    raise NotImplementedError("Normal-shock back-pressure solution is the next implementation stage.")
