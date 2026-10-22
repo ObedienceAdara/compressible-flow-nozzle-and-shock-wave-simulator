@@ -1,0 +1,44 @@
+name: Full simulation outputs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/nozzleflow/**"
+      - "examples/run_full_suite.py"
+      - "tests/**"
+      - "pyproject.toml"
+      - ".github/workflows/full-run.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  run-full-suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install package, tests and plotting support
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,plot]"
+      - name: Run the complete test suite
+        run: python -m pytest -q
+      - name: Generate full solver data, charts and animation
+        run: python examples/run_full_suite.py --output-dir outputs/full-run
+      - name: Upload full-run outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nozzleflow-full-run
+          path: outputs/full-run/
+          if-no-files-found: warn
+          retention-days: 14

@@ -106,3 +106,12 @@ A future finite-volume solver should be verified separately with a known Euler b
 ## License
 
 No license has been selected yet. Unless one is added, do not assume third-party permission to redistribute or reuse the code.
+
+## Full output bundle
+
+Run every representative back-pressure case, sweep the flow regimes, generate PNG charts and a normal-shock motion GIF, and export CSV/JSON results:
+
+    python -m pip install -e ".[dev,plot]"
+    python examples/run_full_suite.py --output-dir outputs/full-run
+
+The script attempts to download NASA's published analytical distributions and calculates error metrics if the source files are reachable. Use `--skip-reference-download` to produce a fully offline run. The GitHub Actions workflow named **Full simulation outputs** runs the tests and generates a downloadable artifact containing the outputs.
