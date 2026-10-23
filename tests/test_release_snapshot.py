@@ -10,6 +10,8 @@ import json
 import math
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "data" / "results" / "v0.3.0"
 
@@ -47,9 +49,9 @@ def test_representative_snapshot_covers_all_expected_regime_families():
 
     by_name = {row["case_name"]: row for row in rows}
     assert by_name["nasa-p75"]["regime"] == "internal_normal_shock"
-    assert float(by_name["nasa-p75"]["shock_position_in"]) == pytest_approx(7.5622864, 2e-5)
-    assert float(by_name["supersonic-design"]["exit_pressure_over_p0"]) == pytest_approx(
-        float(by_name["supersonic-design"]["back_pressure_ratio"]), 1e-12
+    assert float(by_name["nasa-p75"]["shock_position_in"]) == pytest.approx(7.5622864, abs=2e-5)
+    assert float(by_name["supersonic-design"]["exit_pressure_over_p0"]) == pytest.approx(
+        float(by_name["supersonic-design"]["back_pressure_ratio"]), rel=1e-12
     )
 
 
@@ -71,8 +73,8 @@ def test_shock_curve_has_100_points_and_monotonic_pressure_response():
     assert all(a < b for a, b in zip(x, x[1:]))
     assert all(a > b for a, b in zip(ratio, ratio[1:]))
     limits = _read_json("critical_thresholds.json")
-    assert ratio[0] == pytest_approx(limits["choking_back_pressure_ratio"], 2e-5)
-    assert ratio[-1] == pytest_approx(limits["shock_at_exit_back_pressure_ratio"], 2e-5)
+    assert ratio[0] == pytest.approx(limits["choking_back_pressure_ratio"], abs=2e-5)
+    assert ratio[-1] == pytest.approx(limits["shock_at_exit_back_pressure_ratio"], abs=2e-5)
 
 
 def test_reference_metrics_snapshot_has_six_sources_and_no_errors():
@@ -94,15 +96,3 @@ def test_reference_metrics_snapshot_has_six_sources_and_no_errors():
             assert metric["rmse"] >= 0.0
             assert metric["max_absolute_error"] >= metric["rmse"]
 
-
-def pytest_approx(expected: float, tolerance: float):
-    """Small dependency-free approximate comparison for committed data files."""
-    class _Approx:
-        def __init__(self, target: float, tol: float):
-            self.target = target
-            self.tol = tol
-
-        def __eq__(self, other):
-            return math.isclose(float(other), self.target, rel_tol=self.tol, abs_tol=self.tol)
-
-    return _Approx(expected, tolerance)
