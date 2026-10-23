@@ -41,4 +41,4 @@ jobs:
           name: nozzleflow-full-run
           path: outputs/full-run/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 90
