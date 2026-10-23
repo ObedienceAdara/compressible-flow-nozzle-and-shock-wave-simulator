@@ -39,13 +39,13 @@ To skip network-dependent reference retrieval, add `--skip-reference-download`. 
 
 ## Reproducibility record
 
-The dated baseline report is [Verification report — 2026-10-22](../reports/verification-report-2026-10-22.md). The baseline run was generated from source revision:
+The numerical benchmark values are recorded in [Verification report — 2026-10-22](../reports/verification-report-2026-10-22.md). The expanded test coverage and latest successful CI runs are recorded in [Verification update — 2026-10-23](../reports/verification-report-2026-10-23.md). The baseline run was generated from source revision:
 
 `f87b539d52ec4583b550b97baf70f5d6a9de5e69`
 
 The full run reported Python 3.11.17, NumPy 2.4.6, SciPy 1.17.1 and Matplotlib 3.11.2, 301 sampled geometry stations, 12 representative cases, 62 sweep points, 100 prescribed shock positions, 18 animation frames, zero audit failures and six successfully parsed NASA distributions. Automated testing passed 65 tests on the supported Python-version matrix in the recorded CI run.
 
-The committed files in `data/results/v0.3.0/` store the thresholds, representative summary values, comparison metrics and run metadata. They are a compact, long-lived snapshot rather than a complete replacement for every generated profile PNG or GIF. The complete full-run workflow uploads its generated directory as an Actions artifact; artifacts have a finite retention period. Re-run the script to regenerate complete plots, profiles and animation.
+The committed files in `data/results/v0.3.0/` store the thresholds, representative summary values, comparison metrics, run metadata, complete 62-state back-pressure sweep and complete 100-position shock-location curve. They are a compact, long-lived snapshot rather than a complete replacement for every generated profile PNG or GIF. The complete full-run workflow uploads its generated directory as an Actions artifact; artifacts have a finite retention period. Re-run the script to regenerate complete plots, profiles and animation.
 
 ## How to compare a later run
 
