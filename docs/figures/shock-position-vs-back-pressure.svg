@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+  <title id="title">Normal-shock location as a function of back-pressure ratio</title>
+  <desc id="desc">Recorded NASA CDV analytical-solver samples. As back pressure falls from near choking onset toward the shock-at-exit pressure, the internal shock moves downstream from the throat toward the exit.</desc>
+  <rect width="1200" height="460" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#111111">
+    <text x="600" y="28" text-anchor="middle" font-size="22" font-weight="700">Shock location vs. back-pressure ratio</text>
+    <text x="600" y="49" text-anchor="middle" font-size="13" fill="#555555">NASA CDV nozzle · recorded analytical baseline · 2026-10-22</text>
+  </g>
+  <g stroke="#dddddd" stroke-width="1">
+    <line x1="100" y1="52" x2="1100" y2="52"/><line x1="100" y1="118" x2="1100" y2="118"/>
+    <line x1="100" y1="184" x2="1100" y2="184"/><line x1="100" y1="250" x2="1100" y2="250"/>
+    <line x1="100" y1="316" x2="1100" y2="316"/><line x1="100" y1="382" x2="1100" y2="382"/>
+    <line x1="100" y1="52" x2="100" y2="382"/><line x1="266.67" y1="52" x2="266.67" y2="382"/>
+    <line x1="433.33" y1="52" x2="433.33" y2="382"/><line x1="600" y1="52" x2="600" y2="382"/>
+    <line x1="766.67" y1="52" x2="766.67" y2="382"/><line x1="933.33" y1="52" x2="933.33" y2="382"/>
+    <line x1="1100" y1="52" x2="1100" y2="382"/>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="none"><line x1="100" y1="52" x2="100" y2="382"/><line x1="100" y1="382" x2="1100" y2="382"/></g>
+  <polyline points="152.43,52 172.43,83.20 366.67,157.32 600,212.93 833.33,266.70 1015.06,335.56" fill="none" stroke="#111111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#ffffff" stroke="#111111" stroke-width="2.5">
+    <circle cx="152.43" cy="52" r="5"/><circle cx="172.43" cy="83.20" r="5"/><circle cx="366.67" cy="157.32" r="5"/>
+    <circle cx="600" cy="212.93" r="5"/><circle cx="833.33" cy="266.70" r="5"/><circle cx="1015.06" cy="335.56" r="5"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="end">
+    <text x="88" y="387">5</text><text x="88" y="321">6</text><text x="88" y="255">7</text><text x="88" y="189">8</text><text x="88" y="123">9</text><text x="88" y="57">10</text>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#333333" text-anchor="middle">
+    <text x="100" y="403">0.60</text><text x="266.67" y="403">0.65</text><text x="433.33" y="403">0.70</text><text x="600" y="403">0.75</text><text x="766.67" y="403">0.80</text><text x="933.33" y="403">0.85</text><text x="1100" y="403">0.90</text>
+    <text x="600" y="434" font-size="15" font-weight="700">Back pressure / reservoir total pressure, pb / p0</text>
+  </g>
+  <text transform="translate(29 217) rotate(-90)" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#111111">Shock location x (in)</text>
+  <text x="160" y="70" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#333333">exit limit</text>
+  <text x="1010" y="324" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#333333">toward throat</text>
+  <text x="600" y="454" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#777777">Selected points from the full 100-position curve and 62-state sweep.</text>
+</svg>
