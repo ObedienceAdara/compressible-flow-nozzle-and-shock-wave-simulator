@@ -1,13 +1,37 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "nozzleflow"
-version = "0.3.0"
-description = "Analytical compressible-flow relations and verification tools for a converging-diverging nozzle"
+version = "0.3.1"
+description = "Analytical quasi-one-dimensional compressible nozzle-flow solver and verification tools"
 readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "Obedience Adara" },
+]
+keywords = [
+    "compressible-flow",
+    "nozzle",
+    "aerospace-engineering",
+    "normal-shock",
+    "verification",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
 dependencies = [
     "numpy>=1.24",
     "scipy>=1.10",
@@ -16,10 +40,18 @@ dependencies = [
 [project.optional-dependencies]
 plot = [
     "matplotlib>=3.7",
+    "pillow>=10.0",
 ]
 dev = [
     "pytest>=8.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator"
+Repository = "https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator"
+Documentation = "https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator#readme"
+Issues = "https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator/issues"
+Changelog = "https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator/blob/main/CHANGELOG.md"
 
 [project.scripts]
 nozzleflow = "nozzleflow.cli:main"
