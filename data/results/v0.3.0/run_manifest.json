@@ -1,0 +1,35 @@
+{
+  "snapshot": "v0.3.0-baseline",
+  "run_completed_utc": "2026-10-22T20:00:16.112020+00:00",
+  "source_repository": "https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator",
+  "source_revision": "f87b539d52ec4583b550b97baf70f5d6a9de5e69",
+  "baseline_package_version": "0.3.0",
+  "method": "analytical quasi-one-dimensional calorically perfect gas nozzle model",
+  "environment": {
+    "python": "3.11.17",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "platform": "Linux-6.17.0-1022-azure-x86_64-with-glibc2.39"
+  },
+  "run_counts": {
+    "geometry_points": 301,
+    "representative_cases": 12,
+    "back_pressure_sweep_points": 62,
+    "shock_position_samples": 100,
+    "shock_animation_frames": 18,
+    "representative_audit_failures": 0,
+    "sweep_audit_failures": 0,
+    "nasa_reference_files_parsed": 6,
+    "reference_errors": 0
+  },
+  "outputs": [
+    "data/results/v0.3.0/critical_thresholds.json",
+    "data/results/v0.3.0/reference_comparison_metrics.json",
+    "data/results/v0.3.0/representative_cases.csv",
+    "reports/verification-report-2026-10-22.md"
+  ],
+  "reference_primary": "https://www.grc.nasa.gov/www/wind/valid/cdv/cdv.html",
+  "interpretation": "Recorded verification evidence against NASA analytical distributions. Not experimental validation and not a finite-volume CFD result.",
+  "artifact_note": "The original GitHub Actions artifact is subject to finite retention. The checked-in summary files and report are the durable compact snapshot."
+}
