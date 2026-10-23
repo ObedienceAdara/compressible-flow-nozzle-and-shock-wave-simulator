@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Calculated back-pressure regime boundaries for the NASA CDV nozzle</title>
+  <desc id="desc">Four intervals marked by the design pressure, shock-at-exit pressure, and choking-onset pressure ratios for the analytical ideal nozzle.</desc>
+  <rect width="1200" height="320" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#111111">
+    <text x="600" y="28" text-anchor="middle" font-size="22" font-weight="700">Ideal nozzle: calculated back-pressure regimes</text>
+    <text x="600" y="49" text-anchor="middle" font-size="13" fill="#555555">NASA CDV geometry · γ = 1.4 · analytical thresholds, not empirical fit</text>
+  </g>
+  <g>
+    <rect x="100" y="76" width="160.176" height="66" fill="#f6f6f6" stroke="#ffffff"/>
+    <rect x="260.176" y="76" width="455.552" height="66" fill="#e7e7e7" stroke="#ffffff"/>
+    <rect x="715.728" y="76" width="264.789" height="66" fill="#d0d0d0" stroke="#ffffff"/>
+    <rect x="980.517" y="76" width="119.483" height="66" fill="#b8b8b8" stroke="#ffffff"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#111111">
+    <text x="180" y="104" font-size="12" font-weight="700">Underexpanded</text><text x="180" y="121" font-size="11">shock-free interior</text>
+    <text x="487.95" y="104" font-size="14" font-weight="700">Supersonic interior</text><text x="487.95" y="122" font-size="12">overexpanded exit</text>
+    <text x="848.12" y="104" font-size="14" font-weight="700">Internal normal shock</text><text x="848.12" y="122" font-size="12">shock moves upstream as pb rises</text>
+    <text x="1040.25" y="103" font-size="11" font-weight="700">Unchoked</text><text x="1040.25" y="119" font-size="11">subsonic</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.8">
+    <line x1="260.176" y1="66" x2="260.176" y2="159" stroke-dasharray="4 3"/>
+    <line x1="715.728" y1="66" x2="715.728" y2="159" stroke-dasharray="4 3"/>
+    <line x1="980.517" y1="66" x2="980.517" y2="159" stroke-dasharray="4 3"/>
+    <line x1="100" y1="151" x2="1100" y2="151"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#222222" font-size="12">
+    <text x="260.176" y="183" text-anchor="middle" font-weight="700">Design exit</text>
+    <text x="260.176" y="199" text-anchor="middle">0.1601759817</text>
+    <text x="715.728" y="183" text-anchor="middle" font-weight="700">Shock at exit</text>
+    <text x="715.728" y="199" text-anchor="middle">0.6157276425</text>
+    <text x="980.517" y="183" text-anchor="middle" font-weight="700">Choking onset</text>
+    <text x="980.517" y="199" text-anchor="middle">0.8805168309</text>
+  </g>
+  <g stroke="#dddddd" stroke-width="1">
+    <line x1="100" y1="218" x2="1100" y2="218"/><line x1="100" y1="213" x2="100" y2="223"/>
+    <line x1="300" y1="213" x2="300" y2="223"/><line x1="500" y1="213" x2="500" y2="223"/>
+    <line x1="700" y1="213" x2="700" y2="223"/><line x1="900" y1="213" x2="900" y2="223"/>
+    <line x1="1100" y1="213" x2="1100" y2="223"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333333" text-anchor="middle">
+    <text x="100" y="240">0.0</text><text x="300" y="240">0.2</text><text x="500" y="240">0.4</text><text x="700" y="240">0.6</text><text x="900" y="240">0.8</text><text x="1100" y="240">1.0</text>
+    <text x="600" y="266" font-size="15" font-weight="700">Back pressure / reservoir total pressure, pb / p0</text>
+  </g>
+  <text x="600" y="296" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#555555">External plume adjustment is not modelled; the shock-free exit pressure may differ from back pressure.</text>
+</svg>
