@@ -23,6 +23,7 @@ def build_parser()->argparse.ArgumentParser:
         prog="nozzleflow",
         description="Solve ideal quasi-1D converging-diverging nozzle flow and export verification evidence.",
     )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("--back-pressure-ratio",type=float,default=None,
         help="Back pressure / reservoir total pressure, in (0, 1]. Default: 0.75.")
     parser.add_argument("--p0-pa",type=float,default=300_000.0,
