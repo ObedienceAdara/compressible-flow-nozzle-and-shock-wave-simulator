@@ -1,0 +1,54 @@
+name: Solver or verification defect
+description: Report a reproducible issue in the analytical solver or its verification evidence.
+title: "[defect] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please keep reports specific to the documented quasi-one-dimensional perfect-gas model. Do not describe an analytical comparison as experimental validation.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What appears to be wrong?
+      placeholder: State the discrepancy and why it matters.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Include exact commands, inputs and geometry.
+      placeholder: |
+        1. Install dependencies
+        2. Run ...
+        3. Compare ...
+    validations:
+      required: true
+  - type: textarea
+    id: conditions
+    attributes:
+      label: Input conditions and units
+      description: List back-pressure ratio, reservoir conditions, gamma, gas constant, geometry and station count.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Expected and observed behaviour
+      description: Include numeric values, units, residuals or error metrics where possible.
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Source revision
+      description: Git commit SHA or release tag.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Link the run artifact, reference dataset, test log, plot or output file. Do not upload credentials or private data.
+    validations:
+      required: false
