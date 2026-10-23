@@ -1,10 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using this metadata and the version you used."
 title: "Compressible-Flow Nozzle and Shock-Wave Simulator"
+abstract: "Analytical quasi-one-dimensional perfect-gas nozzle-flow solver with choking, normal-shock positioning, and NASA CDV analytical-reference comparisons."
 type: software
+license: MIT
 authors:
   - family-names: Adara
     given-names: Obedience
 version: 0.3.1
-date-released: 2026-10-23
 repository-code: "https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator"
