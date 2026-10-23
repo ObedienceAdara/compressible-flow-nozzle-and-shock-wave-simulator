@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -59,6 +60,10 @@ def main(argv: list[str] | None = None)->int:
         p0,t0=args.p0_pa,args.t0_k
     if not 0.0 < ratio <= 1.0:
         parser.error("--back-pressure-ratio must be in (0, 1].")
+    if not math.isfinite(p0) or p0 <= 0.0:
+        parser.error("--p0-pa must be positive and finite.")
+    if not math.isfinite(t0) or t0 <= 0.0:
+        parser.error("--t0-k must be positive and finite.")
     if args.points < 3:
         parser.error("--points must be at least 3.")
     geometry=nasa_cdv_geometry(args.points)
