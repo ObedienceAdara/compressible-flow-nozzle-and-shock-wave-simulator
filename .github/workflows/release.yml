@@ -1,0 +1,92 @@
+name: Draft release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.11', '3.12']
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '${{ matrix.python-version }}'
+          cache: pip
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[dev]'
+      - name: Run complete test suite
+        run: python -m pytest -q
+
+  package-and-draft-release:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Build source distribution and wheel
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build --sdist --wheel --outdir release-assets/dist
+          python -m twine check release-assets/dist/*
+      - name: Generate complete simulation outputs
+        run: |
+          python -m pip install -e '.[dev,plot]'
+          python examples/run_full_suite.py --output-dir outputs/full-run
+          mkdir -p release-assets
+          zip -qr release-assets/nozzleflow-full-run.zip outputs/full-run
+      - name: Generate release checksums and provenance
+        env:
+          RELEASE_TAG: '${{ github.ref_name }}'
+          SOURCE_SHA: '${{ github.sha }}'
+        run: |
+          printf 'release_tag=%s\nsource_sha=%s\n' "$RELEASE_TAG" "$SOURCE_SHA" > release-assets/PROVENANCE.txt
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          root = Path('release-assets')
+          assets = sorted([*root.joinpath('dist').glob('*'), root / 'nozzleflow-full-run.zip'])
+          with (root / 'SHA256SUMS.txt').open('w', encoding='utf-8') as stream:
+              for path in assets:
+                  digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                  stream.write(f'{digest}  {path.relative_to(root)}\n')
+          PY
+      - name: Upload release build as a CI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nozzleflow-release-${{ github.ref_name }}
+          path: |
+            release-assets/dist/*
+            release-assets/nozzleflow-full-run.zip
+            release-assets/SHA256SUMS.txt
+            release-assets/PROVENANCE.txt
+          if-no-files-found: error
+          retention-days: 90
+      - name: Create a draft GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: 'NozzleFlow ${{ github.ref_name }}'
+          draft: true
+          generate_release_notes: true
+          files: |
+            release-assets/dist/*
+            release-assets/nozzleflow-full-run.zip
+            release-assets/SHA256SUMS.txt
+            release-assets/PROVENANCE.txt
