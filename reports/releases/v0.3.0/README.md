@@ -39,3 +39,8 @@ The NASA source distributions are analytical reference solutions for an idealize
 - [Complete 100-position shock-location curve](../../../data/results/v0.3.0/shock_position_curve.csv).
 
 Together with the representative-case table and benchmark metrics, these files preserve the key numerical outputs in version control rather than relying only on the expiring Actions artifact.
+
+
+## Post-baseline verification update
+
+The [23 October verification report](../../verification-report-2026-10-23.md) records 76 passing tests across Python 3.10, 3.11 and 3.12, the successful full simulation workflow, and the additional boundary, shock-physics, root-tolerance and independent-equation regression checks. The original numerical snapshot remains tied to the source revision recorded above.
