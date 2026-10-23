@@ -4,6 +4,8 @@
 
 A Python implementation of an **analytical quasi-one-dimensional, calorically perfect gas nozzle model**. Given nozzle geometry, reservoir conditions and back pressure, it classifies the ideal flow regime, constructs pressure/temperature/Mach profiles, calculates choked mass flow and locates an internal normal shock where applicable.
 
+**Package:** `nozzleflow 0.3.1` · **License:** MIT · [Changelog](CHANGELOG.md) · [Release checklist](docs/release-checklist.md) · [Reproducibility guide](docs/reproducibility.md)
+
 > **Scope:** This is an analytical method-of-sections solver, not a finite-volume CFD solver and not an experimentally validated engineering tool. It does not model viscous boundary layers, separation, turbulence, heat transfer, real-gas effects or multidimensional shock structure.
 
 ## Results at a glance
@@ -12,7 +14,7 @@ The recorded full run used source revision [`f87b539d52ec4583b550b97baf70f5d6a9d
 
 | Recorded result | Value |
 |---|---:|
-| Current CI test suite (Python 3.10–3.12) | 76 passed |
+| Current CI test suite (Python 3.10–3.12) | 86 passed (release candidate) |
 | Geometry sample stations | 301 |
 | Representative flow cases | 12 |
 | Back-pressure sweep samples | 62 |
@@ -26,7 +28,7 @@ The recorded full run used source revision [`f87b539d52ec4583b550b97baf70f5d6a9d
 
 For NASA CDV geometry, $A_e/A_t=1.5$, $\gamma=1.4$:
 
-| Threshold | Calculated (p_b/p_0) |
+| Threshold | Calculated $p_b/p_0$ |
 |---|---:|
 | Choking onset | 0.880516830872 |
 | Normal shock at exit | 0.615727642515 |
@@ -113,12 +115,15 @@ tests/                          Equation, regime, shock and regression tests
 examples/                       NASA case and complete-run runner
 data/reference/                 Reference-source notes
 data/results/v0.3.0/            Durable sweep, threshold, metric, manifest and case snapshots
+CHANGELOG.md                    Versioned project changes and release scope
 docs/model-equations.md         Governing equations and implementation conventions
 docs/verification-plan.md       Current status and future CFD verification ladder
 docs/reproducibility.md         Commands and baseline reproduction steps
 docs/verification-traceability.md Claims mapped to tests and evidence
+docs/release-checklist.md       Release gate and manual publication checklist
 docs/figures/                   README-ready vector charts
 reports/                        Dated verification report and release snapshot index
+.github/workflows/release.yml   Tag-triggered draft release with checksums/provenance
 ```
 
 ## Verification versus validation
