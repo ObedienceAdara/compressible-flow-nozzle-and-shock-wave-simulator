@@ -12,7 +12,7 @@ The recorded full run used source revision [`f87b539d52ec4583b550b97baf70f5d6a9d
 
 | Recorded result | Value |
 |---|---:|
-| Automated tests in baseline CI run | 65 passed before the added regression suite |
+| Current CI test suite (Python 3.10–3.12) | 76 passed |
 | Geometry sample stations | 301 |
 | Representative flow cases | 12 |
 | Back-pressure sweep samples | 62 |
@@ -55,7 +55,7 @@ NASA Glenn's Converging–Diverging Verification nozzle provides analytical cent
 | p16 pressure | 0.352418 Pa | 2.516671 Pa | (5.3197\times10^{-5}) |
 | p16 Mach | (3.2241\times10^{-5}) | (2.3020\times10^{-4}) | (1.7389\times10^{-5}) |
 
-The full metrics, point counts and source URLs are in [`reference_comparison_metrics.json`](data/results/v0.3.0/reference_comparison_metrics.json). The committed [62-state back-pressure sweep](data/results/v0.3.0/back_pressure_sweep.csv) and [100-position shock curve](data/results/v0.3.0/shock_position_curve.csv) retain the full sweep tables. Thresholds, representative cases and run manifest are also stored in [`data/results/v0.3.0/`](data/results/v0.3.0/). The [dated verification report](reports/verification-report-2026-10-22.md) documents units, interpolation, numerical settings, run environment and limitations.
+The full metrics, point counts and source URLs are in [`reference_comparison_metrics.json`](data/results/v0.3.0/reference_comparison_metrics.json). The committed [62-state back-pressure sweep](data/results/v0.3.0/back_pressure_sweep.csv) and [100-position shock curve](data/results/v0.3.0/shock_position_curve.csv) retain the full sweep tables. Thresholds, representative cases and run manifest are also stored in [`data/results/v0.3.0/`](data/results/v0.3.0/). The [22 October numerical baseline report](reports/verification-report-2026-10-22.md) documents units, interpolation, numerical settings, run environment and limitations. The [23 October verification update](reports/verification-report-2026-10-23.md) records the expanded 76-test suite and its CI runs.
 
 **Boundary nuance:** the published p16 ratio 0.16 is rounded and lies just below the calculated design ratio 0.160175981737. The classifier therefore labels it `supersonic_underexpanded`; the in-nozzle profile remains shock-free and supersonic.
 
