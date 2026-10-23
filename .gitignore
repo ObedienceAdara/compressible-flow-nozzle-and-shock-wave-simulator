@@ -23,3 +23,8 @@ venv/
 # Generated outputs (commit only reviewed figures/data intentionally)
 outputs/*
 !outputs/.gitkeep
+
+# Release build artifacts
+release-assets/
+*.whl
+*.tar.gz
