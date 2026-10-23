@@ -7,7 +7,8 @@ Notable project changes are recorded here. Numerical baselines are tied to the e
 ### Added
 - Expanded regression coverage for pressure-regime threshold transitions, normal-shock jump invariants, root-tolerance sensitivity, inverse shock-position consistency, and independently evaluated perfect-gas thresholds.
 - A traceability matrix connecting scientific claims to source modules, tests, and persisted baseline evidence.
-- A tag-driven GitHub release workflow intended to test, build, package, checksum, and attach the source distribution, wheel, and full-run simulation bundle.
+- A tag-driven GitHub release workflow that tests, builds, packages, checksums, and attaches the source distribution, wheel, and full-run simulation bundle as a draft release.
+- A standalone validator for the committed numerical snapshots and a data dictionary describing their schemas, units and historical scope.
 - Package metadata for project authorship, license, classifiers, topic keywords, and repository links.
 - Durable machine-readable CSV/JSON benchmark results and reviewer-facing vector plots.
 
