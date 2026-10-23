@@ -19,12 +19,12 @@ The recorded full run used source revision [`f87b539d52ec4583b550b97baf70f5d6a9d
 | Prescribed shock-position samples | 100 |
 | NASA analytical distributions compared | 6 |
 | Representative / sweep audit failures | 0 / 0 |
-| Shock location at (p_b/p_0=0.75) | 7.5622864 in |
+| Shock location at $p_b/p_0=0.75$ | 7.5622864 in |
 | Choked mass flow | 0.02411927075 kg/s |
 
 ### Critical pressure ratios
 
-For NASA CDV geometry, (A_e/A_t=1.5), (gamma=1.4):
+For NASA CDV geometry, $A_e/A_t=1.5$, $\gamma=1.4$:
 
 | Threshold | Calculated (p_b/p_0) |
 |---|---:|
@@ -44,16 +44,16 @@ The full run generates individual PNG profile plots and an 18-frame shock-motion
 
 ## NASA CDV analytical-reference comparison
 
-NASA Glenn's Converging–Diverging Verification nozzle provides analytical centerline pressure and Mach distributions for (p_b/p_0=0.89), (0.75) and rounded (0.16). This is a verification reference, not experimental measurement data.
+NASA Glenn's Converging–Diverging Verification nozzle provides analytical centerline pressure and Mach distributions for $p_b/p_0=0.89$, $0.75$ and rounded $0.16$. This is a verification reference, not experimental measurement data.
 
 | Case / quantity | RMSE | Maximum absolute error | Normalized RMSE |
 |---|---:|---:|---:|
-| p89 pressure | 0.00307677 Pa | 0.00787772 Pa | (4.6308\times10^{-7}) |
-| p89 Mach | (6.7375\times10^{-7}) | (1.5513\times10^{-6}) | (8.3698\times10^{-7}) |
-| p75 pressure | 0.382927 Pa | 2.734545 Pa | (5.7802\times10^{-5}) |
-| p75 Mach | (4.3470\times10^{-5}) | (3.1040\times10^{-4}) | (2.6971\times10^{-5}) |
-| p16 pressure | 0.352418 Pa | 2.516671 Pa | (5.3197\times10^{-5}) |
-| p16 Mach | (3.2241\times10^{-5}) | (2.3020\times10^{-4}) | (1.7389\times10^{-5}) |
+| p89 pressure | 0.00307677 Pa | 0.00787772 Pa | $4.6308 \times 10^{-7}$ |
+| p89 Mach | $6.7375 \times 10^{-7}$ | $1.5513 \times 10^{-6}$ | $8.3698 \times 10^{-7}$ |
+| p75 pressure | 0.382927 Pa | 2.734545 Pa | $5.7802 \times 10^{-5}$ |
+| p75 Mach | $4.3470 \times 10^{-5}$ | $3.1040 \times 10^{-4}$ | $2.6971 \times 10^{-5}$ |
+| p16 pressure | 0.352418 Pa | 2.516671 Pa | $5.3197 \times 10^{-5}$ |
+| p16 Mach | $3.2241 \times 10^{-5}$ | $2.3020 \times 10^{-4}$ | $1.7389 \times 10^{-5}$ |
 
 The full metrics, point counts and source URLs are in [`reference_comparison_metrics.json`](data/results/v0.3.0/reference_comparison_metrics.json). The committed [62-state back-pressure sweep](data/results/v0.3.0/back_pressure_sweep.csv) and [100-position shock curve](data/results/v0.3.0/shock_position_curve.csv) retain the full sweep tables. Thresholds, representative cases and run manifest are also stored in [`data/results/v0.3.0/`](data/results/v0.3.0/). The [22 October numerical baseline report](reports/verification-report-2026-10-22.md) documents units, interpolation, numerical settings, run environment and limitations. The [23 October verification update](reports/verification-report-2026-10-23.md) records the expanded 76-test suite and its CI runs.
 
@@ -101,7 +101,7 @@ The full run attempts to download NASA reference distributions. To generate loca
 
 ## Model assumptions and units
 
-The default model uses (gamma=1.4) and (R=287.05\;\mathrm{J/(kg\,K)}). Solver quantities use SI units: Pa, K, m, m², kg/m³, m/s and kg/s. NASA coordinates and pressure are converted from inches and psi.
+The default model uses $\gamma=1.4$ and $R=287.05\;\mathrm{J/(kg\,K)}$. Solver quantities use SI units: Pa, K, m, m², kg/m³, m/s and kg/s. NASA coordinates and pressure are converted from inches and psi.
 
 The model assumes steady flow and locally isentropic regions separated by an ideal normal shock. Total pressure drops across the shock. External plume adjustment is outside the solver domain; exit pressure need not equal back pressure for shock-free supersonic in-nozzle states.
 
