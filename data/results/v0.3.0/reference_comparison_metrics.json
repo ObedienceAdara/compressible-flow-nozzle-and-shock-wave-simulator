@@ -1,0 +1,85 @@
+{
+  "baseline_source_revision": "f87b539d52ec4583b550b97baf70f5d6a9de5e69",
+  "run_completed_utc": "2026-10-22T20:00:16.112020+00:00",
+  "source": "NASA Glenn Research Center CDV nozzle analytical distributions",
+  "is_experimental_validation": false,
+  "method": {
+    "reference_stations_per_distribution": 51,
+    "coordinate_conversion": "inches to metres",
+    "pressure_conversion": "psi to pascals",
+    "mach_conversion": "dimensionless values retained",
+    "shock_handling": "interpolate upstream and downstream independently; do not interpolate across duplicated shock coordinate",
+    "normalized_rmse_definition": "RMSE divided by maximum absolute reference value",
+    "excluded_shock_coordinate_points": 0
+  },
+  "comparisons": {
+    "p89": {
+      "pressure": {
+        "quantity": "pressure_pa",
+        "n_points": 51,
+        "n_excluded_at_discontinuity": 0,
+        "rmse": 0.003076767686497185,
+        "mean_error": 0.002127727786536721,
+        "max_absolute_error": 0.0078777238195471,
+        "normalized_rmse": 4.63080108880734e-07,
+        "source_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/axial.Pex.p89.gen"
+      },
+      "mach": {
+        "quantity": "mach",
+        "n_points": 51,
+        "n_excluded_at_discontinuity": 0,
+        "rmse": 6.737527790151116e-07,
+        "mean_error": -5.348048047596194e-07,
+        "max_absolute_error": 1.5512589091049023e-06,
+        "normalized_rmse": 8.369760896204979e-07,
+        "source_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/axial.Mex.p89.gen"
+      }
+    },
+    "p75": {
+      "pressure": {
+        "quantity": "pressure_pa",
+        "n_points": 51,
+        "n_excluded_at_discontinuity": 0,
+        "rmse": 0.3829274715352379,
+        "mean_error": -0.053414102483960356,
+        "max_absolute_error": 2.7345454295737,
+        "normalized_rmse": 5.780192582376392e-05,
+        "source_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/axial.Pex.p75.gen"
+      },
+      "mach": {
+        "quantity": "mach",
+        "n_points": 51,
+        "n_excluded_at_discontinuity": 0,
+        "rmse": 4.3469547053242495e-05,
+        "mean_error": 6.072196406682525e-06,
+        "max_absolute_error": 0.000310400000000044,
+        "normalized_rmse": 2.697077115570524e-05,
+        "source_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/axial.Mex.p75.gen"
+      }
+    },
+    "p16": {
+      "pressure": {
+        "quantity": "pressure_pa",
+        "n_points": 51,
+        "n_excluded_at_discontinuity": 0,
+        "rmse": 0.3524184584155998,
+        "mean_error": -0.04890155287173412,
+        "max_absolute_error": 2.516671099109317,
+        "normalized_rmse": 5.3196668054642804e-05,
+        "source_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/axial.Pex.p16.gen"
+      },
+      "mach": {
+        "quantity": "mach",
+        "n_points": 51,
+        "n_excluded_at_discontinuity": 0,
+        "rmse": 3.224061919758511e-05,
+        "mean_error": 4.386635772724241e-06,
+        "max_absolute_error": 0.00023019999999995822,
+        "normalized_rmse": 1.7388599250959e-05,
+        "source_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/axial.Mex.p16.gen"
+      }
+    }
+  },
+  "errors": {},
+  "note": "Derived from the recorded 2026-10-22 full-run artifact. Source distributions are analytical, not experimental data."
+}
