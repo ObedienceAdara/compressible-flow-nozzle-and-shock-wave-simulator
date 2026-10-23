@@ -18,4 +18,4 @@ __all__ = [
     "mach_from_pressure_ratio", "mass_flow_rate", "nasa_cdv_area",
     "nasa_cdv_geometry", "normal_shock", "solve_nozzle", "static_properties",
 ]
-__version__ = "0.3.0"
+__version__ = "0.3.1"
