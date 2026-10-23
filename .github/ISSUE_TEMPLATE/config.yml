@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the model assumptions and verification limits
+    url: https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator/blob/main/docs/model-equations.md
+    about: Check the documented analytical model, assumptions and units before reporting a mismatch.
+  - name: Reproduce the recorded numerical evidence
+    url: https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator/blob/main/docs/reproducibility.md
+    about: Follow the clean-environment commands and compare outputs with the baseline report.
