@@ -12,7 +12,7 @@ The recorded full run used source revision [`f87b539d52ec4583b550b97baf70f5d6a9d
 
 | Recorded result | Value |
 |---|---:|
-| Automated tests in baseline CI run | 65 passed |
+| Automated tests in baseline CI run | 65 passed before the added regression suite |
 | Geometry sample stations | 301 |
 | Representative flow cases | 12 |
 | Back-pressure sweep samples | 62 |
@@ -40,7 +40,7 @@ As back pressure falls through the internal-shock regime, the shock moves downst
 
 ![Normal-shock location versus back-pressure ratio](docs/figures/shock-position-vs-back-pressure.svg)
 
-The full run also generates individual PNG profile plots and an 18-frame shock-motion GIF. Run the full suite locally using the instructions below, or see the [Full simulation outputs workflow](https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator/actions/workflows/full-run.yml). Workflow artifacts have finite retention; the key numerical baseline tables and verification report are committed in this repository.
+The full run generates individual PNG profile plots and an 18-frame shock-motion GIF. Run the [Full simulation outputs workflow](https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator/actions/workflows/full-run.yml) and download its artifact to view the animation and complete case-level outputs. GitHub Actions artifacts have finite retention (the workflow is configured for up to 90 days); the key numerical baseline tables, vector charts and verification report are version-controlled below.
 
 ## NASA CDV analytical-reference comparison
 
@@ -55,7 +55,7 @@ NASA Glenn's Converging–Diverging Verification nozzle provides analytical cent
 | p16 pressure | 0.352418 Pa | 2.516671 Pa | (5.3197\times10^{-5}) |
 | p16 Mach | (3.2241\times10^{-5}) | (2.3020\times10^{-4}) | (1.7389\times10^{-5}) |
 
-The full metrics, point counts and source URLs are in [`reference_comparison_metrics.json`](data/results/v0.3.0/reference_comparison_metrics.json). Thresholds, representative cases and the run manifest are in [`data/results/v0.3.0/`](data/results/v0.3.0/). The [dated verification report](reports/verification-report-2026-10-22.md) documents units, interpolation, numerical settings, run environment and limitations.
+The full metrics, point counts and source URLs are in [`reference_comparison_metrics.json`](data/results/v0.3.0/reference_comparison_metrics.json). The committed [62-state back-pressure sweep](data/results/v0.3.0/back_pressure_sweep.csv) and [100-position shock curve](data/results/v0.3.0/shock_position_curve.csv) retain the full sweep tables. Thresholds, representative cases and run manifest are also stored in [`data/results/v0.3.0/`](data/results/v0.3.0/). The [dated verification report](reports/verification-report-2026-10-22.md) documents units, interpolation, numerical settings, run environment and limitations.
 
 **Boundary nuance:** the published p16 ratio 0.16 is rounded and lies just below the calculated design ratio 0.160175981737. The classifier therefore labels it `supersonic_underexpanded`; the in-nozzle profile remains shock-free and supersonic.
 
@@ -112,7 +112,7 @@ src/nozzleflow/                 Relations, geometry, regimes, solver, diagnostic
 tests/                          Equation, regime, shock and regression tests
 examples/                       NASA case and complete-run runner
 data/reference/                 Reference-source notes
-data/results/v0.3.0/            Durable threshold, metric, manifest and case snapshots
+data/results/v0.3.0/            Durable sweep, threshold, metric, manifest and case snapshots
 docs/model-equations.md         Governing equations and implementation conventions
 docs/verification-plan.md       Current status and future CFD verification ladder
 docs/reproducibility.md         Commands and baseline reproduction steps
