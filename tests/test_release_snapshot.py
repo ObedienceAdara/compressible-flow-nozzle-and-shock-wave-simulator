@@ -83,6 +83,19 @@ def test_reference_metrics_snapshot_has_six_sources_and_no_errors():
     assert payload["errors"] == {}
     comparisons = payload["comparisons"]
     assert set(comparisons) == {"p89", "p75", "p16"}
+    expected_rmse = {
+        ("p89", "pressure_p89"): 0.003076767686497185,
+        ("p89", "mach_p89"): 6.737527790151116e-7,
+        ("p75", "pressure_p75"): 0.3829274715352379,
+        ("p75", "mach_p75"): 4.3469547053242495e-5,
+        ("p16", "pressure_p16"): 0.3524184584155998,
+        ("p16", "mach_p16"): 3.224061919758511e-5,
+    }
+    for case_name, metrics in comparisons.items():
+        for metric_name, metric in metrics.items():
+            assert metric["rmse"] == pytest.approx(
+                expected_rmse[(case_name, metric_name)], rel=1e-12
+            )
     for case in comparisons.values():
         assert set(case) == {
             next(key for key in case if key.startswith("pressure_")),
