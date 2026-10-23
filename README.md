@@ -1,117 +1,138 @@
 # Compressible-Flow Nozzle and Shock-Wave Simulator
 
-**Research title:** Quasi-One-Dimensional Compressible Flow Analysis of a Converging–Diverging Nozzle: Choking, Shock Formation and Numerical Verification
+**Research title:** *Quasi-One-Dimensional Compressible Flow Analysis of a Converging–Diverging Nozzle: Choking, Shock Formation and Numerical Verification*
 
-A Python implementation of ideal quasi-one-dimensional nozzle-flow relations for an aerospace engineering study. The solver computes axial flow profiles from reservoir conditions, a defined converging–diverging geometry, and a prescribed back pressure. It identifies the ideal flow regime, solves for an internal normal-shock location where applicable, and exports numerical results and diagnostics.
+A Python implementation of an **analytical quasi-one-dimensional, calorically perfect gas nozzle model**. Given nozzle geometry, reservoir conditions and back pressure, it classifies the ideal flow regime, constructs pressure/temperature/Mach profiles, calculates choked mass flow and locates an internal normal shock where applicable.
 
-**Important scope note:** This is an analytical method-of-sections solver. It is not yet a finite-volume CFD implementation and does not model viscous boundary layers, separation, turbulence, heat transfer, or multi-dimensional shock structure.
+> **Scope:** This is an analytical method-of-sections solver, not a finite-volume CFD solver and not an experimentally validated engineering tool. It does not model viscous boundary layers, separation, turbulence, heat transfer, real-gas effects or multidimensional shock structure.
 
-## Research question
+## Results at a glance
 
-For a fixed nozzle geometry and reservoir condition, how does downstream/back pressure change the mass-flow rate, Mach-number profile, static pressure and temperature, and the location of a normal shock?
+The recorded full run used source revision [`f87b539d52ec4583b550b97baf70f5d6a9de5e69`](https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator/commit/f87b539d52ec4583b550b97baf70f5d6a9de5e69) and completed on **22 October 2026**.
 
-## Implemented features
+| Recorded result | Value |
+|---|---:|
+| Automated tests in baseline CI run | 65 passed |
+| Geometry sample stations | 301 |
+| Representative flow cases | 12 |
+| Back-pressure sweep samples | 62 |
+| Prescribed shock-position samples | 100 |
+| NASA analytical distributions compared | 6 |
+| Representative / sweep audit failures | 0 / 0 |
+| Shock location at (p_b/p_0=0.75) | 7.5622864 in |
+| Choked mass flow | 0.02411927075 kg/s |
 
-- Perfect-gas isentropic temperature, pressure and density ratios.
-- Numerical inversion of the area–Mach relation on the subsonic and supersonic branches.
-- Inversion of static-to-stagnation pressure ratio to Mach number.
-- Static thermodynamic state, ideal mass-flow rate, and choked mass flow.
-- Normal-shock jump ratios, including downstream Mach and stagnation-pressure loss.
-- NASA CDV nozzle area law with continuous off-grid evaluation for shock positioning.
-- Back-pressure regime classification: zero flow, unchoked subsonic, choking transition, internal normal shock, normal shock at exit, and shock-free overexpanded/matched/underexpanded flow.
-- Bracketed root solve for internal normal-shock position.
-- Piecewise profile output with two entries at the same shock coordinate (upstream followed by downstream) to preserve the discontinuity.
-- Mass-flow and shock-jump diagnostics.
-- CSV profile and JSON summary export; optional plot generation.
-- NASA .gen reference parser and shock-aware error metrics.
-- Automated unit tests and GitHub Actions across supported Python versions.
+### Critical pressure ratios
+
+For NASA CDV geometry, (A_e/A_t=1.5), (gamma=1.4):
+
+| Threshold | Calculated (p_b/p_0) |
+|---|---:|
+| Choking onset | 0.880516830872 |
+| Normal shock at exit | 0.615727642515 |
+| Shock-free supersonic design exit pressure | 0.160175981737 |
+
+![Calculated nozzle back-pressure regime boundaries](docs/figures/critical-pressure-regimes.svg)
+
+### Shock movement with back pressure
+
+As back pressure falls through the internal-shock regime, the shock moves downstream from near the throat toward the exit.
+
+![Normal-shock location versus back-pressure ratio](docs/figures/shock-position-vs-back-pressure.svg)
+
+The full run also generates individual PNG profile plots and an 18-frame shock-motion GIF. Run the full suite locally using the instructions below, or see the [Full simulation outputs workflow](https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator/actions/workflows/full-run.yml). Workflow artifacts have finite retention; the key numerical baseline tables and verification report are committed in this repository.
+
+## NASA CDV analytical-reference comparison
+
+NASA Glenn's Converging–Diverging Verification nozzle provides analytical centerline pressure and Mach distributions for (p_b/p_0=0.89), (0.75) and rounded (0.16). This is a verification reference, not experimental measurement data.
+
+| Case / quantity | RMSE | Maximum absolute error | Normalized RMSE |
+|---|---:|---:|---:|
+| p89 pressure | 0.00307677 Pa | 0.00787772 Pa | (4.6308\times10^{-7}) |
+| p89 Mach | (6.7375\times10^{-7}) | (1.5513\times10^{-6}) | (8.3698\times10^{-7}) |
+| p75 pressure | 0.382927 Pa | 2.734545 Pa | (5.7802\times10^{-5}) |
+| p75 Mach | (4.3470\times10^{-5}) | (3.1040\times10^{-4}) | (2.6971\times10^{-5}) |
+| p16 pressure | 0.352418 Pa | 2.516671 Pa | (5.3197\times10^{-5}) |
+| p16 Mach | (3.2241\times10^{-5}) | (2.3020\times10^{-4}) | (1.7389\times10^{-5}) |
+
+The full metrics, point counts and source URLs are in [`reference_comparison_metrics.json`](data/results/v0.3.0/reference_comparison_metrics.json). Thresholds, representative cases and the run manifest are in [`data/results/v0.3.0/`](data/results/v0.3.0/). The [dated verification report](reports/verification-report-2026-10-22.md) documents units, interpolation, numerical settings, run environment and limitations.
+
+**Boundary nuance:** the published p16 ratio 0.16 is rounded and lies just below the calculated design ratio 0.160175981737. The classifier therefore labels it `supersonic_underexpanded`; the in-nozzle profile remains shock-free and supersonic.
+
+## Implemented capabilities
+
+- Perfect-gas isentropic state relations and numerical inversion of the area–Mach equation on both branches.
+- Static thermodynamic properties, ideal mass flow and choked mass flow.
+- Normal-shock jump relations including downstream Mach and stagnation-pressure loss.
+- NASA CDV area law with continuous off-grid evaluation for shock positioning.
+- Back-pressure classification: zero-flow limit, unchoked subsonic, choking transition, internal normal shock, shock at exit and shock-free supersonic in-nozzle flow.
+- Bracketed Brent root solve for internal shock position.
+- Duplicate axial coordinates at a shock, preserving upstream then downstream state.
+- Mass-flow, exit-pressure and shock-structure diagnostics.
+- CSV/JSON exports, profile plots, parameter sweeps, shock-position curves and shock-motion animation.
+- NASA `.gen` distribution parsing, unit conversion and shock-aware error metrics.
+- Automated tests and GitHub Actions for Python 3.10, 3.11 and 3.12.
 
 ## Quick start
 
-Python 3.10 or newer is required. Install the package and test dependencies:
+Python 3.10 or newer:
 
-    python -m venv .venv
-    source .venv/bin/activate
-    python -m pip install --upgrade pip
-    python -m pip install -e ".[dev,plot]"
-    pytest -q
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev,plot]"
+python -m pytest -q
+```
 
-Run the NASA p75 internal-shock benchmark:
+Run the NASA p75 internal-shock case:
 
-    nozzleflow --nasa-case p75 --out-dir outputs/nasa-p75
+```bash
+nozzleflow --nasa-case p75 --out-dir outputs/nasa-p75
+```
 
-This writes profile.csv, summary.json, and profiles.png under the output directory. To skip plotting:
+Regenerate the complete study (profiles, tables, charts and animation):
 
-    nozzleflow --nasa-case p75 --out-dir outputs/nasa-p75 --no-plot
+```bash
+python examples/run_full_suite.py --output-dir outputs/full-run
+```
 
-Run the NASA p89, p75, and p16 cases in sequence:
-
-    python examples/run_nasa_cdv_cases.py
-
-To download the official analytical pressure and Mach distributions, cache the raw files, and compute error metrics against a selected case:
-
-    nozzleflow --nasa-case p75 --compare-nasa --out-dir outputs/compare-p75
-
-The reference comparison needs network access to NASA's published URLs. The solver works offline when reference comparison is not requested. Data are cached in the output folder unless a different cache path is provided.
+The full run attempts to download NASA reference distributions. To generate local outputs without network access, add `--skip-reference-download`. For baseline capture and review instructions, read the [Reproducibility guide](docs/reproducibility.md).
 
 ## Model assumptions and units
 
-The default gas model is a calorically perfect ideal gas with gamma = 1.4 and R = 287.05 J/(kg K). Dimensional solver inputs and outputs use SI units: pressure in Pa, temperature in K, axial coordinate in m, area in m², density in kg/m³, velocity in m/s and mass flow in kg/s.
+The default model uses (gamma=1.4) and (R=287.05\;\mathrm{J/(kg\,K)}). Solver quantities use SI units: Pa, K, m, m², kg/m³, m/s and kg/s. NASA coordinates and pressure are converted from inches and psi.
 
-The NASA reference case is documented in English engineering units: inches, square inches, psi and degrees Rankine. The dataset reader explicitly converts axial coordinates and pressure to SI units. Mach number is dimensionless.
+The model assumes steady flow and locally isentropic regions separated by an ideal normal shock. Total pressure drops across the shock. External plume adjustment is outside the solver domain; exit pressure need not equal back pressure for shock-free supersonic in-nozzle states.
 
-The baseline assumes steady flow, constant total temperature, and isentropic flow on each side of an ideal normal shock. Total pressure is constant in each isentropic region and drops across the shock. This excludes frictional pressure loss, heat transfer, boundary-layer effects, flow separation and real-gas effects.
+## Repository map
 
-## Regime thresholds
+```text
+src/nozzleflow/                 Relations, geometry, regimes, solver, diagnostics and I/O
+tests/                          Equation, regime, shock and regression tests
+examples/                       NASA case and complete-run runner
+data/reference/                 Reference-source notes
+data/results/v0.3.0/            Durable threshold, metric, manifest and case snapshots
+docs/model-equations.md         Governing equations and implementation conventions
+docs/verification-plan.md       Current status and future CFD verification ladder
+docs/reproducibility.md         Commands and baseline reproduction steps
+docs/verification-traceability.md Claims mapped to tests and evidence
+docs/figures/                   README-ready vector charts
+reports/                        Dated verification report and release snapshot index
+```
 
-For a nozzle with exit area Ae greater than throat area At, three dimensionless pressure ratios are calculated:
+## Verification versus validation
 
-1. **Choking onset:** the back pressure for which the throat is sonic and the exit still lies on the subsonic branch.
-2. **Shock at exit:** the pressure immediately downstream of a normal shock placed at the exit, calculated from the supersonic exit state and normal-shock relations.
-3. **Shock-free supersonic exit pressure:** the isentropic exit pressure for the supersonic area–Mach branch.
+Agreement with NASA's published analytical distributions supports **verification against that analytical benchmark under aligned assumptions**. It does not establish experimental validation. This implementation does not discretize the Euler equations on a computational mesh, so finite-volume grid-convergence claims do not apply to the current method-of-sections solver.
 
-These thresholds distinguish internal-shock flow from shock-free supersonic flow. In shock-free overexpanded or underexpanded cases, the external plume adjustment is outside the computational domain; therefore the calculated exit pressure is not necessarily equal to back pressure.
+A future numerical solver should first be tested against an exact or trusted one-dimensional Euler benchmark such as Sod's shock tube, demonstrate conservation and physical admissibility, and report grid/time-step refinement before moving to nozzle flow.
 
-For NASA's Ae/At = 1.5 geometry and gamma = 1.4, the calculated ratios are approximately 0.88052 (choking onset), 0.61573 (shock at exit), and 0.16018 (shock-free supersonic exit).
+## Primary references
 
-NASA lists p_exit/p_total = 0.89, 0.75, and 0.16 as its three reference cases. The 0.16 value is rounded and slightly below the calculated 0.16018 design ratio. Consequently, the regime classifier can label it underexpanded even though the in-nozzle distribution remains shock-free and supersonic, consistent with NASA's analytical reference profile. This is intentional: the classifier uses the numerical threshold and does not silently widen a threshold to match a rounded label.
-
-## NASA CDV reference benchmark
-
-NASA's Converging–Diverging Verification nozzle case documents an inviscid, non-heat-conducting reference problem, its piecewise-cosine geometry, reservoir conditions, and analytic centerline distributions.
-
-- [NASA CDV nozzle case](https://www.grc.nasa.gov/www/wind/valid/cdv/cdv.html)
-- [NASA perfect-gas mass flow and choking](https://www.grc.nasa.gov/www/k-12/BGP/mflchk.html)
-- [NASA NACA Report 1135 — equations, tables and charts for compressible flow](https://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/19930091059.pdf)
-- [NASA CFD verification assessment guidance](https://www.grc.nasa.gov/www/wind/valid/tutorial/verassess.html)
-
-The published .gen files are analytical comparison distributions, not experimental measurements. The data loader can fetch the six pressure/Mach files for the p89, p75 and p16 cases on demand. It stores the source URL and converts data to SI units. For the p75 case, NASA's Mach file includes adjacent streamwise stations bracketing the shock at about 7.56228 inches. The solver's predicted shock position should agree with this location to the precision supported by the published data and root tolerance.
-
-## Verification strategy
-
-The repository includes equation-level tests and end-to-end regression tests. The solver's audit checks finite profiles, positive static quantities, mass conservation, pressure matching where the boundary condition determines exit pressure, and the expected Mach/stagnation-pressure changes across a normal shock.
-
-For analytical benchmark comparisons, compare pressure and Mach distributions under matching geometry, total conditions, and pressure ratios. The comparison module avoids interpolation across duplicated shock coordinates. Report RMSE, mean error and maximum absolute error separately for each physical quantity. Do not label analytical comparison as experimental validation.
-
-A future finite-volume solver should be verified separately with a known Euler benchmark such as Sod's shock tube, conservation checks, physical-admissibility checks, and grid refinement before being compared against the CDV nozzle.
-
-## Repository structure
-
-    src/nozzleflow/       Analytical relations, geometry, solver, diagnostics, I/O and plotting
-    tests/                Unit, regime, shock-location and integration tests
-    examples/             NASA CDV configuration and repeatable runners
-    data/reference/       Reference sources and dataset notes
-    docs/                 Model equations, algorithm and verification plan
+- [NASA Glenn CDV verification nozzle](https://www.grc.nasa.gov/www/wind/valid/cdv/cdv.html)
+- [NASA Glenn verification assessment guidance](https://www.grc.nasa.gov/www/wind/valid/tutorial/verassess.html)
+- [NASA NACA Report 1135: equations, tables and charts for compressible flow](https://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/19930091059.pdf)
 
 ## License
 
-No license has been selected yet. Unless one is added, do not assume third-party permission to redistribute or reuse the code.
-
-## Full output bundle
-
-Run every representative back-pressure case, sweep the flow regimes, generate PNG charts and a normal-shock motion GIF, and export CSV/JSON results:
-
-    python -m pip install -e ".[dev,plot]"
-    python examples/run_full_suite.py --output-dir outputs/full-run
-
-The script attempts to download NASA's published analytical distributions and calculates error metrics if the source files are reachable. Use `--skip-reference-download` to produce a fully offline run. The GitHub Actions workflow named **Full simulation outputs** runs the tests and generates a downloadable artifact containing the outputs.
+Released under the MIT License. See [`LICENSE`](LICENSE).
