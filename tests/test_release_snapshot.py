@@ -96,3 +96,18 @@ def test_reference_metrics_snapshot_has_six_sources_and_no_errors():
             assert metric["rmse"] >= 0.0
             assert metric["max_absolute_error"] >= metric["rmse"]
 
+
+
+def test_standalone_snapshot_validator_succeeds():
+    import subprocess
+    import sys
+
+    completed = subprocess.run(
+        [sys.executable, str(ROOT / "examples" / "verify_release_snapshot.py")],
+        cwd=ROOT,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    assert completed.returncode == 0, completed.stderr
+    assert "Snapshot validation successful: 6 groups checked." in completed.stdout
