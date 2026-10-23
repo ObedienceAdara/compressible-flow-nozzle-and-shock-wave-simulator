@@ -38,3 +38,12 @@ def test_cli_version_flag_reports_installed_project_version(capsys):
         main(["--version"])
     assert exc.value.code == 0
     assert capsys.readouterr().out.strip() == f"nozzleflow {__version__}"
+
+
+def test_cli_rejects_nonpositive_or_nonfinite_reservoir_conditions():
+    import pytest
+
+    for argument, value in (("--p0-pa", "0"), ("--p0-pa", "nan"), ("--t0-k", "-1"), ("--t0-k", "inf")):
+        with pytest.raises(SystemExit) as exc:
+            main([argument, value, "--back-pressure-ratio", "0.75", "--no-plot", "--quiet"])
+        assert exc.value.code == 2
