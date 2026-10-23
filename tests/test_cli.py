@@ -28,3 +28,13 @@ def test_cli_rejects_reference_comparison_without_a_case():
     with pytest.raises(SystemExit) as exc:
         main(["--compare-nasa","--no-plot"])
     assert exc.value.code==2
+
+
+def test_cli_version_flag_reports_installed_project_version(capsys):
+    import pytest
+    from nozzleflow import __version__
+
+    with pytest.raises(SystemExit) as exc:
+        main(["--version"])
+    assert exc.value.code == 0
+    assert capsys.readouterr().out.strip() == f"nozzleflow {__version__}"
