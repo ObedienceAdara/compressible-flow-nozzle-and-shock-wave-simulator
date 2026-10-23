@@ -31,3 +31,11 @@ For a network-independent generation, append `--skip-reference-download`; this w
 ## Scientific scope
 
 The NASA source distributions are analytical reference solutions for an idealized inviscid case, not experimental data. This record supports verification against those analytical distributions only. It does not represent a finite-volume CFD simulation, a grid-convergence study, or experimental validation.
+
+
+## Additional committed tabular outputs
+
+- [Complete 62-state back-pressure sweep](../../../data/results/v0.3.0/back_pressure_sweep.csv).
+- [Complete 100-position shock-location curve](../../../data/results/v0.3.0/shock_position_curve.csv).
+
+Together with the representative-case table and benchmark metrics, these files preserve the key numerical outputs in version control rather than relying only on the expiring Actions artifact.
