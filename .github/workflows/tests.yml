@@ -30,3 +30,24 @@ jobs:
           python -m pip install -e ".[dev]"
       - name: Run unit tests
         run: python -m pytest -q
+
+  package-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Build wheel and source distribution
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build --sdist --wheel --outdir "$RUNNER_TEMP/dist"
+          python -m twine check "$RUNNER_TEMP"/dist/*
+      - name: Install the built wheel in isolation
+        run: |
+          python -m pip install --no-deps --target "$RUNNER_TEMP/wheel" "$RUNNER_TEMP"/dist/*.whl
+          PYTHONPATH="$RUNNER_TEMP/wheel" python -c "import nozzleflow; assert nozzleflow.__version__ == '0.3.1'; print(nozzleflow.__version__)"
+          PYTHONPATH="$RUNNER_TEMP/wheel" python -m nozzleflow.cli --version
