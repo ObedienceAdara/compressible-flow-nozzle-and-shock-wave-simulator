@@ -14,68 +14,68 @@
   },
   "comparisons": {
     "p89": {
-      "pressure": {
+      "pressure_p89": {
         "quantity": "pressure_pa",
         "n_points": 51,
         "n_excluded_at_discontinuity": 0,
         "rmse": 0.003076767686497185,
         "mean_error": 0.002127727786536721,
         "max_absolute_error": 0.0078777238195471,
-        "normalized_rmse": 4.63080108880734e-07,
+        "normalized_rmse": 4.63080108880734e-7,
         "source_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/axial.Pex.p89.gen"
       },
-      "mach": {
+      "mach_p89": {
         "quantity": "mach",
         "n_points": 51,
         "n_excluded_at_discontinuity": 0,
-        "rmse": 6.737527790151116e-07,
-        "mean_error": -5.348048047596194e-07,
-        "max_absolute_error": 1.5512589091049023e-06,
-        "normalized_rmse": 8.369760896204979e-07,
+        "rmse": 6.737527790151116e-7,
+        "mean_error": -5.348048047596194e-7,
+        "max_absolute_error": 0.0000015512589091049023,
+        "normalized_rmse": 8.369760896204979e-7,
         "source_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/axial.Mex.p89.gen"
       }
     },
     "p75": {
-      "pressure": {
+      "pressure_p75": {
         "quantity": "pressure_pa",
         "n_points": 51,
         "n_excluded_at_discontinuity": 0,
         "rmse": 0.3829274715352379,
         "mean_error": -0.053414102483960356,
         "max_absolute_error": 2.7345454295737,
-        "normalized_rmse": 5.780192582376392e-05,
+        "normalized_rmse": 0.00005780192582376392,
         "source_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/axial.Pex.p75.gen"
       },
-      "mach": {
+      "mach_p75": {
         "quantity": "mach",
         "n_points": 51,
         "n_excluded_at_discontinuity": 0,
-        "rmse": 4.3469547053242495e-05,
-        "mean_error": 6.072196406682525e-06,
+        "rmse": 0.000043469547053242495,
+        "mean_error": 0.000006072196406682525,
         "max_absolute_error": 0.000310400000000044,
-        "normalized_rmse": 2.697077115570524e-05,
+        "normalized_rmse": 0.00002697077115570524,
         "source_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/axial.Mex.p75.gen"
       }
     },
     "p16": {
-      "pressure": {
+      "pressure_p16": {
         "quantity": "pressure_pa",
         "n_points": 51,
         "n_excluded_at_discontinuity": 0,
         "rmse": 0.3524184584155998,
         "mean_error": -0.04890155287173412,
         "max_absolute_error": 2.516671099109317,
-        "normalized_rmse": 5.3196668054642804e-05,
+        "normalized_rmse": 0.000053196668054642804,
         "source_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/axial.Pex.p16.gen"
       },
-      "mach": {
+      "mach_p16": {
         "quantity": "mach",
         "n_points": 51,
         "n_excluded_at_discontinuity": 0,
-        "rmse": 3.224061919758511e-05,
-        "mean_error": 4.386635772724241e-06,
+        "rmse": 0.00003224061919758511,
+        "mean_error": 0.000004386635772724241,
         "max_absolute_error": 0.00023019999999995822,
-        "normalized_rmse": 1.7388599250959e-05,
+        "normalized_rmse": 0.000017388599250959,
         "source_url": "https://www.grc.nasa.gov/www/wind/valid/cdv/axial.Mex.p16.gen"
       }
     }
