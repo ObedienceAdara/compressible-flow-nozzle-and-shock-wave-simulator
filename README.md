@@ -1,5 +1,7 @@
 # Compressible-Flow Nozzle and Shock-Wave Simulator
 
+[![Tests](https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator/actions/workflows/tests.yml) [![Full simulation outputs](https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator/actions/workflows/full-run.yml/badge.svg?branch=main)](https://github.com/ObedienceAdara/compressible-flow-nozzle-and-shock-wave-simulator/actions/workflows/full-run.yml)
+
 **Research title:** *Quasi-One-Dimensional Compressible Flow Analysis of a Converging–Diverging Nozzle: Choking, Shock Formation and Numerical Verification*
 
 A Python implementation of an **analytical quasi-one-dimensional, calorically perfect gas nozzle model**. Given nozzle geometry, reservoir conditions and back pressure, it classifies the ideal flow regime, constructs pressure/temperature/Mach profiles, calculates choked mass flow and locates an internal normal shock where applicable.
@@ -119,6 +121,7 @@ CHANGELOG.md                    Versioned project changes and release scope
 docs/model-equations.md         Governing equations and implementation conventions
 docs/verification-plan.md       Current status and future CFD verification ladder
 docs/reproducibility.md         Commands and baseline reproduction steps
+docs/results-data-dictionary.md  Column definitions, units and snapshot semantics
 docs/verification-traceability.md Claims mapped to tests and evidence
 docs/release-checklist.md       Release gate and manual publication checklist
 docs/figures/                   README-ready vector charts
