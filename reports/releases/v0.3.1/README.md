@@ -38,4 +38,4 @@ python examples/verify_release_snapshot.py
 python examples/run_full_suite.py --output-dir outputs/full-run
 ```
 
-The tag-triggered workflow creates a **draft** GitHub release after its tests pass; a maintainer should inspect the attached evidence and publish it when the repository visibility and release details are ready.
+The tag-triggered workflow is configured to create a **draft** GitHub release after its tests pass. A v0.3.1 tag has not been pushed through the available connection, so the draft release workflow has not yet run; create/push tag `v0.3.1` after reviewing the current green CI runs, then inspect and publish the generated draft when the repository visibility and release details are ready.
