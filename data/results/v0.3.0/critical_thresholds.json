@@ -1,0 +1,17 @@
+{
+  "baseline_source_revision": "f87b539d52ec4583b550b97baf70f5d6a9de5e69",
+  "run_completed_utc": "2026-10-22T20:00:16.112020+00:00",
+  "geometry": "NASA CDV verification nozzle",
+  "gamma": 1.4,
+  "gas_constant_j_kg_k": 287.05,
+  "reservoir_total_pressure_pa": 6894.757293168,
+  "reservoir_total_temperature_k": 55.55555555555556,
+  "exit_area_to_throat_area": 1.5,
+  "choking_back_pressure_ratio": 0.8805168308723905,
+  "shock_at_exit_back_pressure_ratio": 0.6157276425145745,
+  "isentropic_supersonic_exit_pressure_ratio": 0.16017598173662712,
+  "subsonic_exit_mach_at_choking": 0.4302617321181021,
+  "supersonic_exit_mach": 1.8541235267373257,
+  "choked_mass_flow_rate_kg_s": 0.024119270754496262,
+  "note": "Analytical verification baseline; not experimental validation."
+}
